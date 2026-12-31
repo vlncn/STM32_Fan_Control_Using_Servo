@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "reg"
 
 /* ---- Symbols from the linker script ---- */
 extern uint32_t _estack, _sidata, _sdata, _edata, _sbss, _ebss;
@@ -26,6 +27,7 @@ void Reset_Handler(void)
 }
 
 int main(void){
+
     uint32_t volatile *pRCCGPIOC = (uint32_t*) (0x40021000 + 0x18);
     uint32_t volatile *pGPIOCRH = (uint32_t*) (0x40011000 + 0x04);
     // uint32_t *pGPIOCODR = (uint32_t*) 0x40011000 + 0x0C;
