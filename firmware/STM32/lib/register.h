@@ -1,13 +1,25 @@
-#ifndef _STM32F103_H_
+#ifndef _REGISTER_H_
 #include <stdint.h>
 
-#define _STM32F103_H_
+#define _REGISTER_H_
 
 // Base Addresses For Peripherals //
 
-#define RCC_BASE 0x40021000U
+#define RCC_BASE   0x40021000U
+#define TIM2_BASE  0x40000000U
 #define GPIOA_BASE 0x40010800U
-#define GPIOB_BASE 0x40010C00U
+#define NVIC_BASE  0xE000E100U
+
+#define GPIOA_EN    (1<<2)
+#define TIM2_EN     (1<<0)
+
+#define OUT_GP_PUSH_PULL_50 3
+
+#define PIN_A1      1
+#define PIN_MASK    0x0f
+
+
+
 
 typedef struct gpio_t {
     uint32_t volatile  cr[2]; // 0x0 to 0x4 - port configuration register (low/high)
@@ -56,4 +68,8 @@ void rcc_init(void);
 
 void timer_init(void);
 
-#endif /* _STM32F103_H_ */
+void nvic_enable(unsigned char irq_pos);
+
+void pinA_mode(unsigned char pin, unsigned char mode);
+
+#endif /* _REGISTER_H_ */

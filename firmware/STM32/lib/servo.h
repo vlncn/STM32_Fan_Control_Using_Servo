@@ -3,15 +3,17 @@
 
 #include "register.h"
 
+#define PCLK2   72000000U // 72 MHz clock
+#define TIM2    2
 typedef struct
  
 {
  
-    gpio_t* SERVO_GPIO;
+    gpio_t*        SERVO_GPIO;
  
     uint16_t       SERVO_PIN;
  
-    TIM_TypeDef*   TIM_Instance;
+    timer_t*       TIM_Instance;
  
     uint32_t*      TIM_CCRx;
  

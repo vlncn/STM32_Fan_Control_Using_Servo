@@ -1,7 +1,6 @@
 #include "servo.h"
  
 const SERVO_CfgType SERVO_CfgParam[SERVO_NUM] =
- 
 {
     // Servo Motor 1 Configurations
     {
